@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">블랙캠</string>
+
+    <string name="channel_recording">촬영 중 표시</string>
+    <string name="channel_recording_desc">동영상을 촬영하는 동안 계속 표시됩니다.</string>
+    <string name="channel_alerts">촬영 중단 알림</string>
+    <string name="channel_alerts_desc">촬영이 예기치 않게 멈췄을 때 알려 줍니다.</string>
+
+    <string name="notif_recording_title">동영상 촬영 중</string>
+    <string name="notif_recording_text">눌러서 앱을 열고 저장 버튼을 누르면 끝납니다.</string>
+    <string name="notif_blocked_title">카메라 연결을 기다리는 중</string>
+    <string name="notif_blocked_text">카메라에서 영상이 들어오지 않고 있어요. 다른 앱이 쓰고 있다면 카메라가 비는 대로 이어서 촬영합니다.</string>
+    <string name="notif_saving_title">동영상 저장 중</string>
+    <string name="notif_stopped_title">촬영이 멈췄어요</string>
+
+    <string name="status_idle">촬영 대기</string>
+    <string name="status_starting">카메라 준비 중</string>
+    <string name="status_recording">촬영 중</string>
+    <string name="status_blocked">카메라 연결을 기다리는 중</string>
+    <string name="status_saving">저장 중</string>
+
+    <string name="btn_record">촬영 시작</string>
+    <string name="btn_save">저장</string>
+    <string name="btn_photo">사진 찍기</string>
+    <string name="btn_open_last">마지막 촬영 보기</string>
+    <string name="btn_battery">배터리 최적화 제외 설정</string>
+    <string name="btn_app_settings">앱 설정 열기</string>
+
+    <string name="lens_back">후면</string>
+    <string name="lens_front">전면</string>
+    <string name="audio">소리 녹음</string>
+
+    <string name="hint_recording">앱을 닫거나 최근 앱에서 지워도 계속 촬영됩니다. 저장 버튼을 눌러야 끝납니다.</string>
+    <string name="hint_idle">미리보기 없이 촬영합니다. 결과는 갤러리의 DCIM/BlackCam 폴더에 저장됩니다.</string>
+    <string name="hint_battery">일부 기기는 배터리를 아끼려고 앱을 강제로 끕니다. 오래 촬영하려면 이 앱을 최적화에서 제외해 주세요.</string>
+
+    <string name="msg_video_saved">동영상을 저장했어요.</string>
+    <string name="msg_photo_saved">사진을 저장했어요.</string>
+    <string name="msg_photo_failed">사진을 찍지 못했어요.</string>
+    <string name="msg_photo_unavailable">이 기기는 동영상 촬영 중에 사진을 찍을 수 없어요.</string>
+    <string name="msg_camera_permission">촬영하려면 카메라 권한이 필요해요.</string>
+    <string name="msg_start_failed">카메라를 시작하지 못했어요. 잠시 후 다시 시도해 주세요.</string>
+    <string name="msg_nothing_saved">저장할 영상이 없어요. 촬영 시간이 너무 짧았을 수 있어요.</string>
+    <string name="msg_storage_full">저장 공간이 부족해서 촬영이 멈췄어요. 그때까지 찍힌 영상은 갤러리에서 확인해 주세요.</string>
+    <string name="msg_failed">오류가 반복되어 촬영을 멈췄어요. 저장된 영상은 갤러리에서 확인해 주세요.</string>
+    <string name="msg_restarted">오류로 파일이 나뉘었지만 촬영은 계속되고 있어요.</string>
+    <string name="msg_interrupted_recovered">지난 촬영이 시스템이나 강제 종료로 끊겼어요. 그때까지 찍힌 영상은 갤러리에 있어요.</string>
+    <string name="msg_interrupted_lost">지난 촬영이 시스템이나 강제 종료로 끊겼어요. 재생할 수 있는 영상은 남지 않았어요.</string>
+</resources>
