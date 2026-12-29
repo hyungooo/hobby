@@ -7,13 +7,14 @@ pause() { sleep $(($1 * ${SLOW:-1})); }
 apk=$1 out=$2 pkg=com.hyungooo.blackcam
 mkdir -p "$out"
 
-fail() { echo "FAIL: $*"; adb exec-out screencap -p > "$out/fail.png" || true; adb logcat -d > "$out/logcat.txt" || true; exit 1; }
+fail() { echo "FAIL: $*"; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  echo "on screen:"; adb shell cat /sdcard/ui.xml | grep -oP '(text|content-desc)="\K[^"]+' || true; adb shell dumpsys activity recents | grep 'Recent #' || true; adb exec-out screencap -p > "$out/fail.png" || true; adb logcat -d > "$out/logcat.txt" || true; exit 1; }
 shot() { adb exec-out screencap -p > "$out/$1.png"; }
 tap() { # 화면에서 글자가 정확히 일치하는 요소를 누른다
   local b
   for _ in $(seq 20); do
     adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
-    b=$(adb shell cat /sdcard/ui.xml | grep -oP "text=\"$1\"[^>]*?bounds=\"\K[^\"]+" | head -1 || true)
+    b=$(adb shell cat /sdcard/ui.xml | grep -oiP "text=\"$1\"[^>]*?bounds=\"\K[^\"]+" | head -1 || true)
     if [ -n "$b" ]; then
       read -r x1 y1 x2 y2 <<< "$(tr -c '0-9\n' ' ' <<< "$b")"
       adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2)); return
@@ -43,8 +44,17 @@ adb shell input keyevent KEYCODE_HOME; pause 2
 adb shell input keyevent KEYCODE_APP_SWITCH; pause 3; shot 3_recents
 read -r w h <<< "$(adb shell wm size | tail -1 | grep -oP '\d+x\d+' | tr x ' ')"
 adb shell input swipe $((w / 2)) $((h / 2)) $((w / 2)) $((h / 20)) 150
-pause 3; shot 4_after_swipe
-[ "$(tasks)" -eq 0 ] || fail "swipe did not remove the task"
+pause 3
+# 런처가 adb의 밀기를 무시하면 같은 화면의 "모두 지우기"로 지운다. 둘 다 최근 앱에서 작업을 제거한다.
+if [ "$(tasks)" -ne 0 ]; then
+  echo "swipe ignored, using Clear all"
+  adb shell input keyevent KEYCODE_HOME; pause 2
+  adb shell input keyevent KEYCODE_APP_SWITCH; pause 3
+  adb shell input swipe $((w / 5)) $((h / 2)) $((w * 19 / 20)) $((h / 2)) 400; pause 2
+  tap 'Clear all'; pause 3
+fi
+shot 4_after_removal
+[ "$(tasks)" -eq 0 ] || fail "task is still in recents"
 recording || fail "recording stopped when the task was removed"
 [ "$(adb shell pidof $pkg)" = "$pid" ] || fail "process was restarted"
 
